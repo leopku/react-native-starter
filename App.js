@@ -1,0 +1,45 @@
+import { Provider } from 'react-redux';
+import React from 'react';
+import { View, ActivityIndicator, StyleSheet, LogBox } from 'react-native';
+import { PersistGate } from 'redux-persist/integration/react';
+import { colors } from './src/styles';
+import { NavigationContainer } from '@react-navigation/native';
+
+import { store, persistor } from './src/redux/store';
+
+import AppView from './src/modules/AppViewContainer';
+
+// Tidy developer console: ignore legacy PropTypes + createFactory spam from older libs
+LogBox.ignoreLogs([
+  'ViewPropTypes will be removed from React Native',
+  'React.createFactory() is deprecated',
+  'new NativeEventEmitter()',
+]);
+
+export default function App() {
+  return (
+    <Provider store={store}>
+      <NavigationContainer>
+        <PersistGate
+          loading={
+            <View style={styles.container}>
+              <ActivityIndicator color={colors.red} />
+            </View>
+          }
+          persistor={persistor}
+        >
+          <AppView />
+        </PersistGate>
+      </NavigationContainer>
+    </Provider>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'white',
+  },
+});
